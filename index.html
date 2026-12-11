@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ปฏิทินการจัดกิจกรรม MICE จังหวัดพิษณุโลก พ.ศ. 2570</title>
+    
+    <!-- Google Fonts: Prompt (สำหรับหัวเรื่อง) & Sarabun (สำหรับเนื้อหา) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800;900&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons สำหรับไอคอนตกแต่ง -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        prompt: ['Prompt', 'sans-serif'],
+                        sarabun: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#190B35',
+                            purple: '#351064',
+                            violet: '#6B35A8',
+                            gold: '#E6BD70',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* -------------------------------------------
+           CUSTOM CSS EFFECTS (คงของเดิมไว้ทั้งหมด)
+        ------------------------------------------- */
+        .text-stroke-main {
+            -webkit-text-stroke: 2px #fff;
+            text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.8), 2px 2px 0px #6B35A8;
+            color: #ff5e00; 
+        }
+        
+        .text-stroke-sub {
+            text-shadow: 2px 2px 0px #E6BD70, 0px 5px 15px rgba(0, 0, 0, 0.9);
+        }
+
+        /* -------------------------------------------
+           FIREWORKS ANIMATION (เอฟเฟกต์พลุแบบเดิม)
+        ------------------------------------------- */
+        @keyframes firework {
+            0% { transform: translate(var(--x), var(--initialY)); width: var(--initialSize); opacity: 1; }
+            50% { width: 0.5vmin; opacity: 1; }
+            100% { width: var(--finalSize); opacity: 0; }
+        }
+        
+        .firework, .firework::before, .firework::after {
+            --initialSize: 0.5vmin;
+            --finalSize: 50vmin;
+            --particleSize: 0.3vmin;
+            --color1: yellow;
+            --color2: khaki;
+            --color3: white;
+            --color4: lime;
+            --color5: gold;
+            --color6: mediumseagreen;
+            --y: -30vmin;
+            --x: -50%;
+            --initialY: 60vmin;
+            content: "";
+            animation: firework 2.5s infinite;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, var(--y));
+            width: var(--initialSize);
+            aspect-ratio: 1;
+            background: 
+                radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 50% 0%,
+                radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 100% 50%,
+                radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 50% 100%,
+                radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 0% 50%,
+                radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 80% 90%,
+                radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 20% 90%,
+                radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 20% 10%,
+                radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 80% 10%;
+            background-size: var(--initialSize) var(--initialSize);
+            background-repeat: no-repeat;
+        }
+        
+        .firework::before { --x: -50%; --y: -50%; --initialY: -50%; transform: translate(-50%, -50%) rotate(40deg) scale(1.3) rotateY(40deg); }
+        .firework::after { --x: -50%; --y: -50%; --initialY: -50%; transform: translate(-50%, -50%) rotate(170deg) scale(1.15) rotateY(-30deg); }
+        
+        .firework:nth-child(2) { --x: 30vmin; --y: -15vmin; --color1: pink; --color2: violet; --color3: fuchsia; --color4: orchid; --color5: plum; --color6: lavender; animation-delay: -0.4s; }
+        .firework:nth-child(3) { --x: -30vmin; --y: -25vmin; --color1: cyan; --color2: lightcyan; --color3: lightblue; --color4: PaleTurquoise; --color5: SkyBlue; --color6: lavender; animation-delay: -1.5s; }
+        .firework:nth-child(4) { --x: 40vmin; --y: -5vmin; --color1: #E6BD70; --color2: #ffffff; --color3: #ff5e00; animation-delay: -0.8s; }
+
+        /* Animation ค่อยๆ โผล่สำหรับการ์ด */
+        .fade-in-up {
+            animation: fadeInUp 0.45s ease forwards;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sarabun bg-brand-dark min-h-screen relative overflow-x-hidden">
+
+    <!-- 1. BACKGROUND IMAGE (Parallax) & FIREWORKS LAYER -->
+    <div class="fixed inset-0 z-[-2]">
+        <img src="Upload/พื้นหลัง1.png" 
+             alt="Background" 
+             class="w-full h-full object-cover object-top opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/70 via-brand-purple/50 to-brand-dark"></div>
+    </div>
+    
+    <!-- เอฟเฟกต์พลุ (CSS) -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none opacity-90">
+        <div class="firework"></div>
+        <div class="firework"></div>
+        <div class="firework"></div>
+        <div class="firework hidden md:block"></div>
+    </div>
+
+    <!-- 2. LOGO มุมขวาบน (เฉพาะข้อความ + กรอบใหญ่ขึ้น) -->
+    <div class="fixed top-3 right-3 md:top-4 md:right-5 z-30 bg-brand-dark/30 backdrop-blur-md px-4 py-2 md:px-5 md:py-2.5 rounded-full border border-white/30 shadow-[0_4px_15px_rgba(0,0,0,0.3)] transition hover:bg-brand-dark/50">
+        <div class="text-white font-prompt leading-tight text-center drop-shadow-sm">
+            <div class="font-bold text-xs md:text-sm">สำนักงานจังหวัดพิษณุโลก</div>
+            <div class="text-[0.55rem] md:text-[0.65rem] text-brand-gold tracking-wider mt-0.5">PHITSANULOK PROVINCIAL OFFICE</div>
+        </div>
+    </div>
+
+    <!-- 3. HEADER BANNERS -->
+    <header class="pt-28 pb-6 px-4 text-center relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center">
+        <div class="mb-5 flex flex-col items-center">
+            <div class="p-2 md:p-2.5 rounded-full bg-white/95 shadow-[0_0_35px_rgba(230,189,112,0.75)] border-4 border-brand-gold transition-transform duration-300 hover:scale-105">
+                <img src="Upload/โลโก้.png" 
+                     alt="โลโก้จังหวัดพิษณุโลก" 
+                     class="w-24 h-24 md:w-32 md:h-32 object-contain">
+            </div>
+        </div>
+        <div class="bg-red-600 text-white font-prompt font-bold text-sm md:text-lg px-6 py-1.5 rounded-full mb-4 shadow-[0_0_15px_rgba(220,38,38,0.8)] border-2 border-white transform -rotate-2">
+            ขับเคลื่อนเศรษฐกิจเมืองสองแคว!
+        </div>
+        
+        <h1 class="font-prompt font-black text-4xl md:text-6xl text-white text-stroke-sub leading-tight mb-2">
+            ปฏิทินการจัดกิจกรรม MICE
+        </h1>
+        <h2 id="header-year-title" class="font-prompt font-black text-5xl md:text-8xl text-stroke-main tracking-tighter transform rotate-1 mb-6 mt-2">
+            จังหวัดพิษณุโลก พ.ศ. 2570
+        </h2>
+        
+        <div class="bg-gradient-to-r from-orange-500 to-amber-500 text-white font-prompt font-bold text-base md:text-xl px-8 py-2.5 rounded-md shadow-lg border border-white/50 inline-block">
+            รวมงานประชุม นิทรรศการ และกำหนดการสำคัญของจังหวัด 
+        </div>
+
+        <!-- แถบสรุปสถิติภาพรวมประจำปี (แยกตามรูปแบบกิจกรรม MICE และกดกรองได้ทันที) -->
+        <div id="mice-summary-bar" class="mt-7 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 w-full max-w-6xl">
+            <!-- สร้างด้วย JavaScript -->
+        </div>
+    </header>
+
+    <!-- 4. SEARCH, FILTER, MONTH TABS & PAGINATION + EVENT CALENDAR GRID -->
+    <main id="calendar-section" class="max-w-6xl mx-auto px-4 pb-20 relative z-10">
+        
+        <!-- กล่องควบคุม: ค้นหา + กรองประเภทหน่วยงาน + เลือกเดือน 12 หน้า -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 md:p-5 mb-6 shadow-[0_10px_30px_rgba(0,0,0,0.4)] space-y-4">
+            
+            <!-- แถวบน: หัวข้อหน้า + ปุ่มเลื่อนหน้า ซ้าย-ขวา -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-white/15">
+                <div class="flex items-center gap-2.5 text-white font-prompt">
+                    <span class="w-10 h-10 rounded-xl bg-brand-gold text-brand-dark flex items-center justify-center font-bold shadow shrink-0 text-lg">
+                        <i class="bi bi-calendar2-week"></i>
+                    </span>
+                    <div>
+                        <h3 id="page-indicator-title" class="font-bold text-base md:text-xl text-brand-gold leading-tight">
+                            ทั้งหมด 12 เดือน : ปี พ.ศ. 2570
+                        </h3>
+                        <p id="page-indicator-subtitle" class="text-xs md:text-sm text-white/80 font-sarabun">
+                            เลือกเดือนด้านล่างหรือกดปุ่มเปลี่ยนหน้าเพื่อดูรายการกิจกรรมในแต่ละเดือน
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ปุ่มเลื่อนหน้า ซ้าย - ขวา ด้านบน -->
+                <div class="flex items-center gap-2 self-end md:self-auto">
+                    <button id="btn-prev-top" onclick="prevMonth()" 
+                        class="font-prompt text-xs md:text-sm font-semibold px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                        <i class="bi bi-chevron-left"></i> เดือนก่อนหน้า
+                    </button>
+                    <button id="btn-next-top" onclick="nextMonth()" 
+                        class="font-prompt text-xs md:text-sm font-semibold px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white shadow transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                        เดือนถัดไป <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- แถวกลาง: ตัวกรองประเภทหน่วยงาน + ช่องค้นหา -->
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-3 pb-3 border-b border-white/15">
+                <div class="space-y-2 flex-1">
+                    <div class="flex items-center gap-1.5 text-xs font-prompt font-bold text-white/80 tracking-wide">
+                        <i class="bi bi-building"></i> ประเภทหน่วยงาน
+                    </div>
+                    <!-- ปุ่มกรองประเภทหน่วยงาน -->
+                    <div id="agency-filter-tabs" class="flex flex-wrap items-center gap-2">
+                        <!-- สร้างปุ่มตัวกรองด้วย JavaScript -->
+                    </div>
+                </div>
+
+                <!-- ช่องค้นหากิจกรรม / สถานที่ / หน่วยงาน -->
+                <div class="relative w-full lg:w-72 shrink-0">
+                    <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-white/60 text-sm"></i>
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)"
+                        placeholder="ค้นหาชื่องาน, สถานที่, หน่วยงาน..."
+                        class="w-full bg-black/35 text-white placeholder-white/50 font-sarabun text-sm pl-9 pr-8 py-2.5 rounded-xl border border-white/20 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition">
+                    <button id="btn-clear-search" onclick="clearFilters()" title="ล้างการค้นหาและตัวกรอง"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-sm">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- แถวล่าง: ปุ่มเลือกทั้ง 12 เดือน + ปุ่มดูทั้งหมด (แสดงจำนวนงานชัดเจน) -->
+            <div id="month-tabs" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-[repeat(13,minmax(0,1fr))] gap-2">
+                <!-- สร้างปุ่มเดือนด้วย JavaScript -->
+            </div>
+        </div>
+
+        <!-- ตารางการ์ดกิจกรรม (ดีไซน์การ์ดวันที่ชัดเจน + พื้นหลังหัวการ์ดแยกสีตามรูปแบบกิจกรรม MICE) -->
+        <div id="event-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 min-h-[260px]">
+            <!-- Event Cards จะถูกสร้างด้วย JavaScript -->
+        </div>
+
+        <!-- แถบ Pagination เลขหน้าด้านล่าง (หน้า 1 - 12) -->
+        <div id="bottom-pagination" class="mt-10 flex flex-col items-center gap-3">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 md:gap-2 bg-black/40 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/15 shadow-lg">
+                <button id="btn-prev-bottom" onclick="prevMonth(true)"
+                    class="font-prompt text-xs md:text-sm font-semibold px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition disabled:opacity-35 disabled:cursor-not-allowed flex items-center gap-1">
+                    <i class="bi bi-arrow-left"></i> ก่อนหน้า
+                </button>
+                
+                <div id="page-numbers" class="flex flex-wrap items-center justify-center gap-1">
+                    <!-- ปุ่มเลขหน้า 1 ถึง 12 จะถูกสร้างด้วย JavaScript -->
+                </div>
+
+                <button id="btn-next-bottom" onclick="nextMonth(true)"
+                    class="font-prompt text-xs md:text-sm font-semibold px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition disabled:opacity-35 disabled:cursor-not-allowed flex items-center gap-1">
+                    ถัดไป <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+            <div id="bottom-page-caption" class="text-xs text-white/70 font-sarabun">
+                กำลังแสดงรายการกิจกรรมทั้งหมด ปี พ.ศ. 2570
+            </div>
+        </div>
+    </main>
+
+    <!-- ปุ่มเลื่อนกลับขึ้นด้านบน (Back to Top) -->
+    <button id="btn-back-to-top" onclick="scrollToTopPage()" title="กลับขึ้นด้านบน"
+        class="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-brand-dark shadow-[0_6px_20px_rgba(0,0,0,0.5)] border-2 border-white flex items-center justify-center text-lg font-bold transition-all duration-300 opacity-0 translate-y-4 pointer-events-none hover:scale-110">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- 5. FOOTER -->
+    <footer class="text-center pb-8 pt-4 relative z-10 text-white/60 font-sarabun text-sm bg-black/30 backdrop-blur-sm mt-8 border-t border-white/10">
+        <div class="pt-6">
+            <p id="footer-copyright">ปฏิทินการจัดกิจกรรม MICE จังหวัดพิษณุโลก © 2570 สงวนลิขสิทธิ์</p>
+            <p class="mt-2 text-xs opacity-75"><i class="bi bi-check-circle-fill text-emerald-400"></i> ข้อมูลจริงจากแบบสำรวจและรวบรวมแผนการจัดกิจกรรม MICE จังหวัดพิษณุโลก ประจำปี พ.ศ. 2570 (อัปเดตข้อมูล ณ วันที่ 11 ธ.ค. 2569)</p>
+        </div>
+    </footer>
+
+    <!-- 6. TAILWIND MODAL สำหรับแสดงรายละเอียดกิจกรรม -->
+    <div id="eventModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.7)] w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden transform scale-95 transition-all duration-300 opacity-0" id="modalContent">
+            <!-- Modal Header -->
+            <div id="m-header-bg" class="bg-gradient-to-r from-purple-700 to-fuchsia-600 p-5 flex justify-between items-start text-white border-b-4 border-brand-gold shrink-0">
+                <div>
+                    <div id="m-status-badge" class="inline-block text-[11px] font-prompt font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white mb-1.5">สถานะ</div>
+                    <h4 class="font-prompt font-bold text-lg md:text-xl leading-tight pr-4 drop-shadow-md" id="m-title">ชื่อกิจกรรม</h4>
+                </div> 
+                <button onclick="closeModal()" class="text-white hover:text-red-200 bg-black/20 hover:bg-black/40 rounded-full w-8 h-8 flex shrink-0 items-center justify-center transition focus:outline-none">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div> 
+            
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 font-sarabun text-gray-800 space-y-4 bg-gray-50 overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 text-xl"><i class="bi bi-calendar2-check"></i></div>
+                        <div>
+                            <div class="text-xs text-gray-500 font-bold uppercase tracking-wide">วันที่จัดกิจกรรม</div>
+                            <div id="m-date" class="font-semibold text-gray-900 leading-tight mt-0.5"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 text-xl"><i class="bi bi-people"></i></div>
+                        <div>
+                            <div class="text-xs text-gray-500 font-bold uppercase tracking-wide">ผู้เข้าร่วมโดยประมาณ</div>
+                            <div id="m-participants" class="font-semibold text-gray-900 leading-tight mt-0.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 pt-1">
+                    <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 text-xl"><i class="bi bi-geo-alt"></i></div>
+                    <div>
+                        <div class="text-xs text-gray-500 font-bold uppercase tracking-wide">สถานที่จัดงาน</div>
+                        <div id="m-location" class="font-semibold text-gray-900 leading-tight mt-0.5"></div>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center shrink-0 text-xl"><i class="bi bi-building"></i></div>
+                    <div>
+                        <div class="text-xs text-gray-500 font-bold uppercase tracking-wide">หน่วยงานผู้จัด</div>
+                        <div id="m-organizer" class="font-semibold text-gray-900 leading-tight mt-0.5"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-xl"><i class="bi bi-tags"></i></div>
+                    <div>
+                        <div class="text-xs text-gray-500 font-bold uppercase tracking-wide">รูปแบบกิจกรรม MICE / ประเภทหน่วยงาน</div>
+                        <div id="m-department" class="flex flex-wrap gap-1.5 mt-1"></div>
+                    </div>
+                </div>
+
+                <hr class="border-gray-200 my-2">
+                
+                <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-inner">
+                    <div class="text-xs text-brand-purple font-bold uppercase tracking-wide mb-1"><i class="bi bi-info-square mr-1"></i> ลักษณะและวัตถุประสงค์ของการจัดกิจกรรม</div>
+                    <div class="text-sm md:text-base text-gray-700 leading-relaxed whitespace-pre-line" id="m-desc"></div>
+                </div>
+
+                <!-- ปุ่มบันทึกลง Google Calendar และ คัดลอกรายละเอียด -->
+                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <a id="m-gcal-link" href="#" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 font-prompt font-bold text-sm py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white shadow-md transition flex items-center justify-center gap-2">
+                        <i class="bi bi-calendar-plus"></i> บันทึกลง Google Calendar
+                    </a>
+                    <button id="m-copy-btn" onclick="copyEventDetails()"
+                        class="font-prompt font-semibold text-sm py-2.5 px-4 rounded-xl bg-purple-100 hover:bg-purple-200 text-brand-purple transition flex items-center justify-center gap-1.5">
+                        <i class="bi bi-clipboard"></i> <span id="m-copy-text">คัดลอกข้อมูล</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript สำหรับ Logic & Render ข้อมูลจริงปี พ.ศ. 2570 -->
+    <script>
+        // รายชื่อเดือนทั้ง 12 เดือน (index 0 = มกราคม ... 11 = ธันวาคม)
+        const monthsList = [
+            { index: 0, short: 'ม.ค.', full: 'มกราคม' },
+            { index: 1, short: 'ก.พ.', full: 'กุมภาพันธ์' },
+            { index: 2, short: 'มี.ค.', full: 'มีนาคม' },
+            { index: 3, short: 'เม.ย.', full: 'เมษายน' },
+            { index: 4, short: 'พ.ค.', full: 'พฤษภาคม' },
+            { index: 5, short: 'มิ.ย.', full: 'มิถุนายน' },
+            { index: 6, short: 'ก.ค.', full: 'กรกฎาคม' },
+            { index: 7, short: 'ส.ค.', full: 'สิงหาคม' },
+            { index: 8, short: 'ก.ย.', full: 'กันยายน' },
+            { index: 9, short: 'ต.ค.', full: 'ตุลาคม' },
+            { index: 10, short: 'พ.ย.', full: 'พฤศจิกายน' },
+            { index: 11, short: 'ธ.ค.', full: 'ธันวาคม' }
+        ];
+
+        // หมวดหมู่รูปแบบกิจกรรม MICE (แสดงเป็นกรอบสี่เหลี่ยมด้านบน + ใช้กำหนดสีพื้นหลังการ์ด)
+        const miceTypes = [
+            {
+                key: 'all',
+                label: 'ทั้งหมด',
+                shortLabel: 'งานทั้งหมด',
+                icon: 'bi-grid-fill',
+                summaryBg: 'from-amber-500/30 to-orange-600/30 border-amber-400/60',
+                summaryIconBg: 'bg-amber-400 text-brand-dark',
+                summaryText: 'text-amber-300',
+                cardHeader: 'from-amber-500 via-orange-500 to-orange-600',
+                cardBorder: 'border-amber-400/80 hover:border-amber-300',
+                cardAccentText: 'text-orange-600',
+                badgeClass: 'bg-amber-500 text-white'
+            },
+            {
+                key: 'Meetings',
+                label: 'Meetings',
+                shortLabel: 'Meetings',
+                icon: 'bi-people-fill',
+                summaryBg: 'from-sky-500/30 to-blue-700/30 border-sky-400/60',
+                summaryIconBg: 'bg-sky-400 text-slate-900',
+                summaryText: 'text-sky-300',
+                cardHeader: 'from-sky-500 via-blue-600 to-indigo-700',
+                cardBorder: 'border-sky-400/80 hover:border-sky-300',
+                cardAccentText: 'text-blue-700',
+                badgeClass: 'bg-sky-600 text-white'
+            },
+            {
+                key: 'Incentives',
+                label: 'Incentives',
+                shortLabel: 'Incentives',
+                icon: 'bi-trophy-fill',
+                summaryBg: 'from-yellow-500/30 to-amber-600/30 border-yellow-400/60',
+                summaryIconBg: 'bg-yellow-400 text-slate-900',
+                summaryText: 'text-yellow-300',
+                cardHeader: 'from-amber-500 via-orange-500 to-amber-700',
+                cardBorder: 'border-amber-400/80 hover:border-amber-300',
+                cardAccentText: 'text-amber-700',
+                badgeClass: 'bg-amber-600 text-white'
+            },
+            {
+                key: 'Conventions',
+                label: 'Conventions',
+                shortLabel: 'Conventions',
+                icon: 'bi-megaphone-fill',
+                summaryBg: 'from-indigo-500/30 to-violet-700/30 border-indigo-400/60',
+                summaryIconBg: 'bg-indigo-400 text-slate-900',
+                summaryText: 'text-indigo-300',
+                cardHeader: 'from-indigo-500 via-violet-600 to-purple-800',
+                cardBorder: 'border-indigo-400/80 hover:border-indigo-300',
+                cardAccentText: 'text-indigo-700',
+                badgeClass: 'bg-indigo-600 text-white'
+            },
+            {
+                key: 'Exhibitions',
+                label: 'Exhibitions',
+                shortLabel: 'Exhibitions',
+                icon: 'bi-display-fill',
+                summaryBg: 'from-emerald-500/30 to-teal-700/30 border-emerald-400/60',
+                summaryIconBg: 'bg-emerald-400 text-slate-900',
+                summaryText: 'text-emerald-300',
+                cardHeader: 'from-emerald-500 via-teal-600 to-cyan-700',
+                cardBorder: 'border-emerald-400/80 hover:border-emerald-300',
+                cardAccentText: 'text-emerald-700',
+                badgeClass: 'bg-emerald-600 text-white'
+            },
+            {
+                key: 'Event',
+                label: 'Event',
+                shortLabel: 'Event',
+                icon: 'bi-stars',
+                summaryBg: 'from-fuchsia-500/30 to-pink-600/30 border-fuchsia-400/60',
+                summaryIconBg: 'bg-fuchsia-400 text-slate-900',
+                summaryText: 'text-fuchsia-300',
+                cardHeader: 'from-fuchsia-500 via-pink-600 to-rose-600',
+                cardBorder: 'border-fuchsia-400/80 hover:border-fuchsia-300',
+                cardAccentText: 'text-fuchsia-700',
+                badgeClass: 'bg-fuchsia-600 text-white'
+            },
+            {
+                key: 'Other',
+                label: 'อื่นๆ',
+                shortLabel: 'อื่นๆ',
+                icon: 'bi-award-fill',
+                summaryBg: 'from-violet-500/30 to-purple-700/30 border-violet-400/60',
+                summaryIconBg: 'bg-violet-400 text-slate-900',
+                summaryText: 'text-violet-300',
+                cardHeader: 'from-violet-600 via-purple-700 to-indigo-900',
+                cardBorder: 'border-violet-400/80 hover:border-violet-300',
+                cardAccentText: 'text-purple-700',
+                badgeClass: 'bg-violet-600 text-white'
+            }
+        ];
+
+        // หมวดหมู่ประเภทหน่วยงานทั้ง 7 ประเภท + ทั้งหมด
+        const agencyTypes = [
+            {
+                key: 'all',
+                label: 'ทั้งหมด',
+                shortLabel: 'งานทั้งหมด',
+                icon: 'bi-grid-fill',
+                btnActive: 'bg-gradient-to-r from-amber-400 to-orange-500 text-brand-dark border-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.5)]',
+                btnInactive: 'bg-amber-500/15 text-amber-200 border-amber-400/40 hover:bg-amber-500/30',
+                badgeClass: 'bg-amber-500 text-white'
+            },
+            {
+                key: 'gov',
+                label: 'หน่วยงานราชการ',
+                shortLabel: 'หน่วยงานราชการ',
+                icon: 'bi-bank2',
+                btnActive: 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white border-blue-300 shadow-[0_0_15px_rgba(59,130,246,0.5)]',
+                btnInactive: 'bg-blue-500/15 text-blue-200 border-blue-400/40 hover:bg-blue-500/30',
+                badgeClass: 'bg-blue-600 text-white'
+            },
+            {
+                key: 'state_enterprise',
+                label: 'รัฐวิสาหกิจ',
+                shortLabel: 'รัฐวิสาหกิจ',
+                icon: 'bi-building-gear',
+                btnActive: 'bg-gradient-to-r from-teal-400 to-emerald-500 text-slate-900 border-teal-300 shadow-[0_0_15px_rgba(20,184,166,0.5)]',
+                btnInactive: 'bg-teal-500/15 text-teal-200 border-teal-400/40 hover:bg-teal-500/30',
+                badgeClass: 'bg-teal-600 text-white'
+            },
+            {
+                key: 'local_gov',
+                label: 'องค์กรปกครองส่วนท้องถิ่น',
+                shortLabel: 'อปท.',
+                icon: 'bi-houses-fill',
+                btnActive: 'bg-gradient-to-r from-orange-500 to-red-500 text-white border-orange-300 shadow-[0_0_15px_rgba(249,115,22,0.5)]',
+                btnInactive: 'bg-orange-500/15 text-orange-200 border-orange-400/40 hover:bg-orange-500/30',
+                badgeClass: 'bg-orange-600 text-white'
+            },
+            {
+                key: 'private',
+                label: 'ภาคเอกชน/ผู้ประกอบการ',
+                shortLabel: 'ภาคเอกชน',
+                icon: 'bi-briefcase-fill',
+                btnActive: 'bg-gradient-to-r from-rose-500 to-pink-500 text-white border-rose-300 shadow-[0_0_15px_rgba(244,63,94,0.5)]',
+                btnInactive: 'bg-rose-500/15 text-rose-200 border-rose-400/40 hover:bg-rose-500/30',
+                badgeClass: 'bg-rose-600 text-white'
+            },
+            {
+                key: 'education',
+                label: 'สถาบันการศึกษา',
+                shortLabel: 'สถาบันการศึกษา',
+                icon: 'bi-mortarboard-fill',
+                btnActive: 'bg-gradient-to-r from-sky-400 to-cyan-500 text-slate-900 border-sky-300 shadow-[0_0_15px_rgba(14,165,233,0.5)]',
+                btnInactive: 'bg-sky-500/15 text-sky-200 border-sky-400/40 hover:bg-sky-500/30',
+                badgeClass: 'bg-sky-600 text-white'
+            },
+            {
+                key: 'association',
+                label: 'สมาคม/องค์กร/เครือข่าย',
+                shortLabel: 'สมาคม/เครือข่าย',
+                icon: 'bi-diagram-3-fill',
+                btnActive: 'bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white border-fuchsia-300 shadow-[0_0_15px_rgba(217,70,239,0.5)]',
+                btnInactive: 'bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-400/40 hover:bg-fuchsia-500/30',
+                badgeClass: 'bg-fuchsia-600 text-white'
+            },
+            {
+                key: 'other',
+                label: 'อื่นๆ',
+                shortLabel: 'อื่นๆ',
+                icon: 'bi-three-dots',
+                btnActive: 'bg-gradient-to-r from-slate-500 to-zinc-600 text-white border-slate-300 shadow-[0_0_15px_rgba(148,163,184,0.5)]',
+                btnInactive: 'bg-slate-500/15 text-slate-200 border-slate-400/40 hover:bg-slate-500/30',
+                badgeClass: 'bg-slate-600 text-white'
+            }
+        ];
+
+        // ฐานข้อมูลกิจกรรม MICE จริงจากไฟล์ Excel (เฉพาะปี พ.ศ. 2570)
+        // miceKeys ใช้ได้: 'Meetings', 'Incentives', 'Conventions', 'Exhibitions', 'Event', 'Other'
+        // agencyType ใช้ได้: 'gov', 'state_enterprise', 'local_gov', 'private', 'education', 'association', 'other'
+        const eventsData2570 = [
+            // =========================================================
+            // ข้อมูลเดิม 7 กิจกรรม (ID 1 - 7)
+            // =========================================================
+            {
+                id: 1,
+                monthIndex: 0,
+                dateNum: '17-23',
+                monthTh: 'ม.ค.',
+                yearTh: '2570',
+                fullDate: '17 - 23 มกราคม 2570',
+                gcalStart: '20270117',
+                gcalEnd: '20270124',
+                title: 'งานแผ่นดินสมเด็จพระนเรศวรมหาราช “King Naresuan the Great.” ภายใต้โครงการส่งเสริมกิจกรรมและมาตรฐานการท่องเที่ยวสู่การท่องเที่ยวเชิงสร้างสรรค์',
+                organizer: 'สำนักงานวัฒนธรรมจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'บริเวณพระราชวังจันทน์ ตำบลในเมือง อำเภอเมือง จังหวัดพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '30,000 คน (ในจังหวัด 20,000 / ต่างจังหวัด 9,000 / ต่างประเทศ 1,000)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-stars',
+                desc: 'จัดการแสดงแสงสีเสียงละครอิงประวัติศาสตร์ ตลาดวัฒนธรรม การแสดงศิลปวัฒนธรรม การประกวดต่าง ๆ การส่งเสริมการสวมใส่ผ้าไทย และกิจกรรมการส่งเสริมการท่องเที่ยวอื่น ๆ เพื่อเทิดพระเกียรติสมเด็จพระนเรศวรมหาราช และส่งเสริมการท่องเที่ยวเชิงสร้างสรรค์ของจังหวัดพิษณุโลก'
+            },
+            {
+                id: 2,
+                monthIndex: 1,
+                dateNum: '14-18',
+                monthTh: 'ก.พ.',
+                yearTh: '2570',
+                fullDate: '14 - 18 กุมภาพันธ์ 2570',
+                gcalStart: '20270214',
+                gcalEnd: '20270219',
+                title: '670 ปี พุทธศรัทธา บูชาพระพุทธชินราช ภายใต้โครงการพัฒนาและสืบสานประเพณีวัฒนธรรมภูมิปัญญาท้องถิ่น',
+                organizer: 'สำนักงานวัฒนธรรมจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'วัดพระศรีรัตนมหาธาตุวรมหาวิหาร และบริเวณใกล้เคียง ตำบลในเมือง อำเภอเมือง จังหวัดพิษณุโลก',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '30,000 คน (ในจังหวัด 15,000 / ต่างจังหวัด 13,000 / ต่างประเทศ 2,000)',
+                miceKeys: ['Exhibitions', 'Event'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ', 'งาน Event'],
+                icon: 'bi-brightness-high-fill',
+                desc: 'จัดกิจกรรมขบวนแห่พระพุทธชินราชจำลองและขบวนแห่ดอกบัวถวายเป็นพุทธบูชา การแสดง “แสงแห่งศรัทธา : ตำนานพระพุทธชินราช” ม่านน้ำและน้ำพุดนตรี นิทรรศการประวัติเมืองพิษณุโลก และกิจกรรม “เลียบน้ำน่าน : วิถี ศิลป์ ศรัทธา” พร้อมโซนศิลป์มูเตลู โซนสร้างสรรค์และเรียนรู้ โซนอาหารพื้นถิ่น และโซนผลิตภัณฑ์พื้นถิ่น GI จังหวัดพิษณุโลก'
+            },
+            {
+                id: 3,
+                monthIndex: 1,
+                dateNum: '26-02',
+                monthTh: 'ก.พ.-มี.ค.',
+                yearTh: '2570',
+                fullDate: '26 กุมภาพันธ์ - 2 มีนาคม 2570',
+                gcalStart: '20270226',
+                gcalEnd: '20270303',
+                title: 'กิจกรรมยกระดับสินค้าเกษตร สินค้าเกษตรปลอดภัยและเกษตรอินทรีย์และสินค้าเกษตรแปรรูปภาคเหนือ',
+                organizer: 'สำนักงานพาณิชย์จังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'ศูนย์ประชุมและแสดงสินค้านานาชาติเชียงใหม่ อำเภอเมืองเชียงใหม่',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: 'ผู้ประกอบการ 80 ราย (ผู้เข้าร่วมงาน ~2,500 คน)',
+                miceKeys: ['Exhibitions'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ'],
+                icon: 'bi-shop',
+                desc: 'การจัดงานแสดงและจำหน่ายสินค้า GI สินค้าเกษตร กาแฟ และผลิตภัณฑ์ต่อเนื่อง จำนวน 80 คูหา เพื่อสร้างรายได้ให้แก่ผู้ประกอบการและชุมชน และสร้างเครือข่ายทางธุรกิจและการลงทุนใน 17 จังหวัดภาคเหนือ'
+            },
+            {
+                id: 4,
+                monthIndex: 6,
+                dateNum: '20-29',
+                monthTh: 'ก.ค.',
+                yearTh: '2570',
+                fullDate: '20 - 29 กรกฎาคม 2570',
+                gcalStart: '20270720',
+                gcalEnd: '20270730',
+                title: 'งานเกษตรรุ่งเรืองเมืองสองแคว',
+                organizer: 'สำนักงานเกษตรและสหกรณ์จังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'ศาลากลางจังหวัดพิษณุโลก ตำบลในเมือง อำเภอเมืองพิษณุโลก',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '205,000 คน (ในจังหวัด 150,000 / ต่างจังหวัด 50,000 / ต่างประเทศ 5,000)',
+                miceKeys: ['Exhibitions'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ'],
+                icon: 'bi-flower1',
+                desc: '1. เพื่อยกระดับมาตรฐานสินค้าเกษตร สินค้าเกษตรมูลค่าสูง และผลิตภัณฑ์ชุมชนของจังหวัดพิษณุโลก โดยส่งเสริมการประยุกต์ใช้องค์ความรู้ เทคโนโลยี นวัตกรรม และความคิดสร้างสรรค์\n2. เพื่อส่งเสริมการประชาสัมพันธ์ การแสดงและจำหน่ายสินค้าเกษตร การเชื่อมโยงเครือข่ายการตลาด และการท่องเที่ยวเชิงเกษตร เพื่อกระตุ้นเศรษฐกิจฐานรากและสร้างรายได้ให้แก่เกษตรกรและประชาชน'
+            },
+            {
+                id: 5,
+                monthIndex: 7,
+                dateNum: '20-24',
+                monthTh: 'ส.ค.',
+                yearTh: '2570',
+                fullDate: '20 - 24 สิงหาคม 2570',
+                gcalStart: '20270820',
+                gcalEnd: '20270825',
+                title: 'งานมหกรรมแสง เสียง “เทิดพระเกียรติสมเด็จ พระบรมไตรโลกนาถ” ภายใต้โครงการส่งเสริมกิจกรรมและมาตรฐานการท่องเที่ยวสู่การท่องเที่ยวเชิงสร้างสรรค์ ประจำปี 2570',
+                organizer: 'สำนักงานวัฒนธรรมจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'พระราชวังจันทน์ ตำบลในเมือง อำเภอเมือง จังหวัดพิษณุโลก',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '20,000 คน (ในจังหวัด 15,000 / ต่างจังหวัด 4,500 / ต่างประเทศ 500)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-stars',
+                desc: 'จัดการแสดงแสงสีเสียงละครอิงประวัติศาสตร์ ตลาดวัฒนธรรม การแสดงศิลปวัฒนธรรม นิทรรศการเทิดพระเกียรติ การประกวดต่าง ๆ และการส่งเสริมการแต่งกายชุดผ้าไทย เพื่อยกระดับภาพลักษณ์จังหวัดพิษณุโลกสู่การเป็น MICE CITY'
+            },
+            {
+                id: 6,
+                monthIndex: 10,
+                dateNum: '01-31',
+                monthTh: 'พ.ย.-ธ.ค.',
+                yearTh: '2570',
+                fullDate: 'ช่วงเดือนพฤศจิกายน - ธันวาคม (ประจำทุกปี)',
+                gcalStart: '20271101',
+                gcalEnd: '20271231',
+                title: 'งานประเพณี "ไหว้หลวงพ่ออินทร์ กินปลา ชมหมาบางแก้ว"',
+                organizer: 'ที่ทำการปกครองอำเภอบางระกำ จังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'ที่ว่าการอำเภอบางระกำ ตำบลบางระกำ อำเภอบางระกำ จังหวัดพิษณุโลก',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '10,000 คน (ในจังหวัด 8,000 / ต่างจังหวัด 2,000)',
+                miceKeys: ['Other'],
+                miceLabels: ['อื่นๆ (งานประเพณีประจำปี)'],
+                icon: 'bi-award-fill',
+                desc: 'เผยแพร่ประชาสัมพันธ์ของดีในเขตพื้นที่อำเภอบางระกำ ทั้งแหล่งท่องเที่ยว สินค้า OTOP ผลผลิตทางการเกษตร สินค้าแปรรูป และประชาสัมพันธ์สุนัขไทยพันธุ์บางแก้วซึ่งได้รับการจดทะเบียนมาตรฐานระดับสากล (FCI) เพื่อส่งเสริมการท่องเที่ยวและเศรษฐกิจชุมชน (กำหนดการจัดงานอยู่ระหว่างเดือนพฤศจิกายน - ธันวาคม ของทุกปี)'
+            },
+            {
+                id: 7,
+                monthIndex: 11,
+                dateNum: '21 ธ.ค.',
+                monthTh: '- 25 ส.ค.',
+                yearTh: '2570',
+                fullDate: '21 ธันวาคม 2569 - 25 สิงหาคม 2570 (ปีงบประมาณ 2570)',
+                gcalStart: '20261221',
+                gcalEnd: '20270826',
+                title: 'โครงการส่งเสริมกระบวนการพัฒนาเศรษฐกิจฐานรากชุมชนท่องเที่ยวด้วยแนวคิดการจัดกิจกรรมส่งเสริมการเรียนรู้ที่นักท่องเที่ยวลงมือปฏิบัติ (D-Hope)',
+                organizer: 'สำนักงานพัฒนาชุมชน จ.พิษณุโลก',
+                agencyType: 'gov',
+                location: 'บ้านเขาสมอแคลง หมู่ที่ 8 ตำบลวังทอง อำเภอเมืองพิษณุโลก',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '60 คน (ในจังหวัด 55 / ต่างจังหวัด 5)',
+                miceKeys: ['Meetings', 'Exhibitions'],
+                miceLabels: ['Meetings – การประชุม', 'Exhibitions – การจัดแสดงสินค้าและนิทรรศการ'],
+                icon: 'bi-people-fill',
+                desc: 'เพื่อพัฒนาศักยภาพผู้ประกอบการในการจัดกิจกรรมท่องเที่ยวเชิงสร้างสรรค์ และถ่ายทอดองค์ความรู้ให้แก่ผู้เข้าร่วมกิจกรรมการท่องเที่ยวในหมู่บ้าน D-Hope กระตุ้นเศรษฐกิจและการใช้จ่ายในพื้นที่ สร้างรายได้ให้แก่ชุมชน'
+            },
+
+            // =========================================================
+            // ข้อมูลเพิ่มเติมจากไฟล์ Excel ณ วันที่ 11 ธ.ค. 2569 (ID 8 - 35)
+            // =========================================================
+
+            // --- สำนักงานยุติธรรมจังหวัดพิษณุโลก (หน่วยงานราชการ) ---
+            {
+                id: 8,
+                monthIndex: 11,
+                dateNum: '22',
+                monthTh: 'ธ.ค.',
+                yearTh: '2569',
+                fullDate: '22 ธันวาคม 2569 (ปีงบประมาณ พ.ศ. 2570)',
+                gcalStart: '20261222',
+                gcalEnd: '20261223',
+                title: 'โครงการฝึกอบรมเพื่อพัฒนาศักยภาพเจ้าหน้าที่ในพื้นที่ศูนย์ปฏิบัติการกลุ่มจังหวัด 12 ประจำปีงบประมาณ พ.ศ. 2570',
+                organizer: 'สำนักงานยุติธรรมจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'ศูนย์วัฒนธรรม ภาคเหนือตอนล่าง วังจันทน์ ริเวอร์วิว มหาวิทยาลัยราชภัฏพิบูลสงคราม ตำบลในเมือง อำเภอเมืองพิษณุโลก จังหวัดพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '35 คน (ในจังหวัด 13 / ต่างจังหวัด 22)',
+                miceKeys: ['Meetings'],
+                miceLabels: ['Meetings – การประชุม'],
+                icon: 'bi-people-fill',
+                desc: 'การประชุม/ฝึกอบรมเชิงปฏิบัติการเจ้าหน้าที่สำนักงานยุติธรรมจังหวัดในกลุ่มจังหวัด 12 (พิษณุโลก ตาก เพชรบูรณ์ สุโขทัย อุตรดิตถ์) เพื่อกระตุ้นเศรษฐกิจและการใช้จ่ายในพื้นที่ และสร้างรายได้ให้แก่ผู้ประกอบการและชุมชน'
+            },
+            {
+                id: 9,
+                monthIndex: 0,
+                dateNum: '16',
+                monthTh: 'ม.ค.',
+                yearTh: '2570',
+                fullDate: '16 มกราคม 2570',
+                gcalStart: '20270116',
+                gcalEnd: '20270117',
+                title: 'มหกรรมแก้หนี้สินครัวเรือนและยุติธรรมพบประชาชน จังหวัดพิษณุโลก ประจำปี พ.ศ. 2570',
+                organizer: 'สำนักงานยุติธรรมจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'ศูนย์วัฒนธรรม ภาคเหนือตอนล่าง วังจันทน์ ริเวอร์วิว มหาวิทยาลัยราชภัฏพิบูลสงคราม อำเภอเมืองพิษณุโลก จังหวัดพิษณุโลก',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '1,500 คน (ในจังหวัด 1,300 / ต่างจังหวัด 200)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-stars',
+                desc: 'เปิดโอกาสให้ประชาชนและลูกหนี้ในพื้นที่จังหวัดพิษณุโลกได้เจรจาประนอมหนี้และไกล่เกลี่ยข้อพิพาททั้งก่อนฟ้องและหลังศาลมีคำพิพากษา (เช่น หนี้บัตรเครดิต หนี้ กยศ. หนี้เช่าซื้อรถยนต์ และหนี้ภาคเกษตรกรรม) โดยมีสถาบันการเงินเข้าร่วมหลายแห่ง'
+            },
+
+            // --- สภาอุตสาหกรรมจังหวัดพิษณุโลก (ภาคเอกชน/ผู้ประกอบการ) ---
+            {
+                id: 10,
+                monthIndex: 2,
+                dateNum: '10-14',
+                monthTh: 'มี.ค.',
+                yearTh: '2570',
+                fullDate: '10 - 14 มีนาคม 2570',
+                gcalStart: '20270310',
+                gcalEnd: '20270315',
+                title: 'Mango Festival Phitsanulok 2027',
+                organizer: 'สภาอุตสาหกรรมจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'ศูนย์การค้าเซ็นทรัลพลาซ่า พิษณุโลก ตำบลบ้านคลอง อำเภอเมืองพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: 'วันละ 200-500 ท่าน (ในจังหวัดวันละ 200-300 / ต่างจังหวัดวันละ 100-200 / ต่างประเทศวันละ 50-100)',
+                miceKeys: ['Exhibitions'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ'],
+                icon: 'bi-shop',
+                desc: 'เพื่อส่งเสริมและประชาสัมพันธ์มะม่วงและผลิตภัณฑ์แปรรูปของจังหวัดพิษณุโลก สนับสนุนผู้ประกอบการและเกษตรกรในท้องถิ่น สร้างโอกาสทางการค้า และกระตุ้นเศรษฐกิจของจังหวัด'
+            },
+            {
+                id: 11,
+                monthIndex: 0,
+                dateNum: '08-30',
+                monthTh: 'ม.ค.',
+                yearTh: '2570',
+                fullDate: '8 - 30 มกราคม 2570',
+                gcalStart: '20270108',
+                gcalEnd: '20270131',
+                title: 'SMART FACTORY & AI BUSINESS : AI ผู้ช่วยผู้บริหาร SME',
+                organizer: 'สภาอุตสาหกรรมจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'จังหวัดพิษณุโลก (รอระบุ) ตำบลในเมือง อำเภอเมืองพิษณุโลก',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '50 คน (ในจังหวัด 50)',
+                miceKeys: ['Meetings', 'Other'],
+                miceLabels: ['Meetings – การประชุม', 'อบรมหลักสูตรเสริมทักษะ'],
+                icon: 'bi-cpu-fill',
+                desc: 'เพื่อส่งเสริมความรู้และพัฒนาทักษะการประยุกต์ใช้ AI ในการบริหารจัดการธุรกิจ SME เพิ่มประสิทธิภาพการทำงาน ลดต้นทุน และเสริมสร้างขีดความสามารถในการแข่งขันของผู้ประกอบการอย่างยั่งยืน'
+            },
+
+            // --- หอการค้าจังหวัดพิษณุโลก (ภาคเอกชน/ผู้ประกอบการ) ---
+            {
+                id: 12,
+                monthIndex: 0,
+                dateNum: '22-24',
+                monthTh: 'ม.ค.',
+                yearTh: '2570',
+                fullDate: '22 - 24 มกราคม 2570',
+                gcalStart: '20270122',
+                gcalEnd: '20270125',
+                title: 'งานสานสัมพันธ์ภาคเหนือครั้งที่ 20 ผู้ประกอบการรุ่น YEC หอการค้า',
+                organizer: 'หอการค้าจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'พระราชวังจันทน์ ตำบลในเมือง อำเภอเมืองพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '200 คน (ในจังหวัด 50 / ต่างจังหวัด 150)',
+                miceKeys: ['Incentives'],
+                miceLabels: ['Incentives – การท่องเที่ยวเพื่อเป็นรางวัล'],
+                icon: 'bi-trophy-fill',
+                desc: 'เพื่อสร้างเครือข่ายและความสัมพันธ์อันดีระหว่างผู้ประกอบการ พร้อมทั้งประชาสัมพันธ์แหล่งท่องเที่ยว ศิลปวัฒนธรรม อัตลักษณ์ และของดีจังหวัดพิษณุโลก ตลอดจนส่งเสริมการท่องเที่ยวและกระจายรายได้สู่ผู้ประกอบการและชุมชนในพื้นที่'
+            },
+            {
+                id: 13,
+                monthIndex: 1,
+                dateNum: '22-24',
+                monthTh: 'ก.พ.',
+                yearTh: '2570',
+                fullDate: '22 - 24 กุมภาพันธ์ 2570',
+                gcalStart: '20270222',
+                gcalEnd: '20270225',
+                title: 'โครงการพัฒนาศักยภาพผู้นำคลื่นลูกใหม่ (YPC)',
+                organizer: 'หอการค้าจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'เดอะบูลสกาย รีสอร์ท เขาค้อ ตำบลเขาค้อ อำเภอเขาค้อ',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '50 คน (ในจังหวัด 50)',
+                miceKeys: ['Other'],
+                miceLabels: ['อื่นๆ (อบรม/สัมมนา)'],
+                icon: 'bi-award-fill',
+                desc: 'เพื่อพัฒนาศักยภาพผู้นำรุ่นใหม่ทั้งจากภาคราชการและภาคเอกชน ให้พร้อมเป็นผู้นำการเปลี่ยนแปลงและสร้างความร่วมมือแบบบูรณาการระหว่างสองภาคส่วน'
+            },
+            {
+                id: 14,
+                monthIndex: null,
+                dateNum: 'รอระบุ',
+                monthTh: 'ยังไม่กำหนดวัน',
+                yearTh: '2570',
+                fullDate: 'ยังไม่กำหนดวันจัดกิจกรรม (ปี พ.ศ. 2570)',
+                gcalStart: '',
+                gcalEnd: '',
+                title: 'Phitsanulok MOTOR SHOW 2027',
+                organizer: 'หอการค้าจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'ศูนย์การค้าเซ็นทรัล พิษณุโลก (Central Phitsanulok) ตำบลบ้านคลอง อำเภอเมืองพิษณุโลก',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '2,500 คน (ในจังหวัด 2,000 / ต่างจังหวัด 500)',
+                miceKeys: ['Exhibitions', 'Event'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ', 'งาน Event'],
+                icon: 'bi-car-front-fill',
+                desc: 'เพื่อกระตุ้นเศรษฐกิจภาคยานยนต์ในจังหวัดพิษณุโลกและพื้นที่ใกล้เคียง รวมถึงเปิดโอกาสให้ผู้บริโภคเข้าถึงรถยนต์ รถจักรยานยนต์ และนวัตกรรมยานยนต์ได้สะดวกโดยไม่ต้องเดินทางไปไกล'
+            },
+            {
+                id: 15,
+                monthIndex: null,
+                dateNum: 'รอระบุ',
+                monthTh: 'อยู่ระหว่างวางแผน',
+                yearTh: '2570',
+                fullDate: 'อยู่ระหว่างการวางแผน (ปี พ.ศ. 2570)',
+                gcalStart: '',
+                gcalEnd: '',
+                title: 'โครงการป้ายของดีจังหวัดพิษณุโลก ประจำปี 2570',
+                organizer: 'หอการค้าจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'โรงแรม/ศูนย์ประชุมในจังหวัดพิษณุโลก (รอระบุสถานที่)',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '150 คน (ในจังหวัด 150)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-patch-check-fill',
+                desc: 'เพื่อยกระดับมาตรฐานสินค้าและบริการในท้องถิ่น สร้างความเชื่อมั่นให้แก่ผู้บริโภค และส่งเสริมเศรษฐกิจและการท่องเที่ยวของจังหวัด'
+            },
+            {
+                id: 16,
+                monthIndex: null,
+                dateNum: 'รอระบุ',
+                monthTh: 'อยู่ระหว่างวางแผน',
+                yearTh: '2570',
+                fullDate: 'อยู่ระหว่างการวางแผน (ปีงบประมาณ พ.ศ. 2570)',
+                gcalStart: '',
+                gcalEnd: '',
+                title: 'งาน ลองจีvity Phitsanulok 2026 : มหกรรมสุขภาพพิษณุโลก',
+                organizer: 'หอการค้าจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'โรงแรม/ศูนย์ประชุมในจังหวัดพิษณุโลก (รอระบุสถานที่)',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '1,000 คน (ในจังหวัด 700 / ต่างจังหวัด 300)',
+                miceKeys: ['Exhibitions', 'Event'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ', 'งาน Event'],
+                icon: 'bi-heart-pulse-fill',
+                desc: 'เพื่อส่งเสริมการดูแลสุขภาพเชิงป้องกันและยกระดับจังหวัดพิษณุโลกสู่การเป็นเมืองแห่งสุขภาพและเศรษฐกิจสุขภาพแห่งอนาคต'
+            },
+            {
+                id: 17,
+                monthIndex: 10,
+                dateNum: '05',
+                monthTh: 'พ.ย.',
+                yearTh: '2570',
+                fullDate: '5 พฤศจิกายน 2570',
+                gcalStart: '20271105',
+                gcalEnd: '20271106',
+                title: "โครงการ UTCC Tutor (ติวทั่วไทย พิชิตมหา'ลัยในฝัน)",
+                organizer: 'หอการค้าจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'สถาบันการศึกษาในจังหวัดพิษณุโลก (รอระบุสถานที่)',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '700 - 1,000 คน (ในจังหวัด 700 / ต่างจังหวัด 300)',
+                miceKeys: ['Other'],
+                miceLabels: ['อื่นๆ (อบรม/สัมมนา)'],
+                icon: 'bi-mortarboard-fill',
+                desc: 'เพื่อเตรียมความพร้อมและสร้างโอกาสทางการศึกษาให้แก่นักเรียนระดับมัธยมศึกษาตอนปลายทั่วประเทศ'
+            },
+            {
+                id: 18,
+                monthIndex: null,
+                dateNum: 'รอระบุ',
+                monthTh: 'รอประกาศวัน',
+                yearTh: '2570',
+                fullDate: 'กำหนดการแน่นอนแล้ว (รอระบุวันจัดกิจกรรม ปี พ.ศ. 2570)',
+                gcalStart: '',
+                gcalEnd: '',
+                title: 'Phitsanulok MOTOR EXPO 2027',
+                organizer: 'หอการค้าจังหวัดพิษณุโลก',
+                agencyType: 'private',
+                location: 'ศูนย์การค้าเซ็นทรัล พิษณุโลก (Central Phitsanulok) ตำบลบ้านคลอง อำเภอเมืองพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '2,500 คน (ในจังหวัด 2,000 / ต่างจังหวัด 500)',
+                miceKeys: ['Exhibitions', 'Event'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ', 'งาน Event'],
+                icon: 'bi-car-front-fill',
+                desc: 'เพื่อกระตุ้นเศรษฐกิจและอำนวยความสะดวกด้านยานยนต์ในพื้นที่จังหวัดพิษณุโลก'
+            },
+
+            // --- สำนักงานสาธารณสุขจังหวัดพิษณุโลก (หน่วยงานราชการ) ---
+            {
+                id: 19,
+                monthIndex: 7,
+                dateNum: '01-30',
+                monthTh: 'ส.ค.-ก.ย.',
+                yearTh: '2570',
+                fullDate: '1 สิงหาคม - 30 กันยายน 2570',
+                gcalStart: '20270801',
+                gcalEnd: '20271001',
+                title: 'โครงการประชุมเพื่อสร้างขวัญและกำลังใจบุคลากรและเชิดชูเกียรติบุคลากรด้านการแพทย์และสาธารณสุข',
+                organizer: 'สำนักงานสาธารณสุขจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'โรงแรมในจังหวัดพิษณุโลก อำเภอเมืองพิษณุโลก',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '540 คน (ในจังหวัด 540)',
+                miceKeys: ['Meetings'],
+                miceLabels: ['Meetings – การประชุม'],
+                icon: 'bi-people-fill',
+                desc: 'เพื่อเพิ่มประสิทธิภาพการบริหารจัดการกำลังคนด้านสุขภาพ สร้างความเข้มแข็งของระบบสุขภาพ บุคลากรดีเด่นและผู้เกษียณอายุราชการได้รับการเชิดชูเกียรติ บุคลากรมีขวัญกำลังใจและความผูกพันต่อองค์กร ช่วยธำรงรักษากำลังคนด้านสุขภาพ'
+            },
+            {
+                id: 20,
+                monthIndex: 9,
+                dateNum: '01-31',
+                monthTh: 'ต.ค.-ธ.ค.',
+                yearTh: '2570',
+                fullDate: '1 ตุลาคม - 31 ธันวาคม 2570',
+                gcalStart: '20271001',
+                gcalEnd: '20280101',
+                title: 'โครงการแสงนำใจไทยทั้งชาติ เดิน วิ่ง ปั่น ป้องกันอัมพาต เฉลิมพระเกียรติฯ ครั้งที่ 13 จังหวัดพิษณุโลก',
+                organizer: 'สำนักงานสาธารณสุขจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'สถานที่ราชการในจังหวัดพิษณุโลก อำเภอเมืองพิษณุโลก',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '5,000 คน (ในจังหวัด 4,750 / ต่างจังหวัด 200 / ต่างประเทศ 50)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-heart-pulse-fill',
+                desc: 'เพื่อเฉลิมพระเกียรติพระบาทสมเด็จพระเจ้าอยู่หัว และสมเด็จพระนางเจ้าฯ พระบรมราชินี ที่ทรงเป็นดั่งแสงนำใจของประชาชนไทย และเพื่อให้ประชาชนตระหนักถึงการดูแลสุขภาพ ป้องกันโรคหลอดเลือดสมอง ผ่านกิจกรรมการออกกำลังกายที่ทุกคนสามารถทำได้ เช่น การเดิน วิ่ง หรือปั่นจักรยาน'
+            },
+            {
+                id: 21,
+                monthIndex: 0,
+                dateNum: '01-30',
+                monthTh: 'ม.ค.-ก.ย.',
+                yearTh: '2570',
+                fullDate: '1 มกราคม - 30 กันยายน 2570',
+                gcalStart: '20270101',
+                gcalEnd: '20271001',
+                title: 'การประชุมวิชาการเขตสุขภาพที่ 2',
+                organizer: 'สำนักงานสาธารณสุขจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'โรงแรมในจังหวัดพิษณุโลก อำเภอเมืองพิษณุโลก',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '500 คน (ในจังหวัด 100 / ต่างจังหวัด 400)',
+                miceKeys: ['Meetings'],
+                miceLabels: ['Meetings – การประชุม'],
+                icon: 'bi-hospital-fill',
+                desc: 'เพื่อกระตุ้นให้เกิดการพัฒนาความรู้ด้านวิชาการ งานวิจัย R2R นวัตกรรม และการจัดการความรู้ (KM) สำหรับบุคลากรสาธารณสุขในเขตสุขภาพที่ 2'
+            },
+
+            // --- องค์การบริหารส่วนจังหวัดพิษณุโลก (องค์กรปกครองส่วนท้องถิ่น) ---
+            {
+                id: 22,
+                monthIndex: 10,
+                dateNum: '20-24',
+                monthTh: 'พ.ย.',
+                yearTh: '2569',
+                fullDate: '20 - 24 พฤศจิกายน 2569 (ปีงบประมาณ พ.ศ. 2570)',
+                gcalStart: '20261120',
+                gcalEnd: '20261125',
+                title: 'โครงการส่งเสริมการท่องเที่ยวจังหวัดพิษณุโลก กิจกรรม “ยลถิ่นภูมิปัญญา ชลาธารราชนก Phitsanulok Native”',
+                organizer: 'องค์การบริหารส่วนจังหวัดพิษณุโลก',
+                agencyType: 'local_gov',
+                location: 'บริเวณสวนสาธารณะบึงราชนก ตำบลวังทอง อำเภอวังทอง จังหวัดพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '50,000 คน (ในจังหวัด 45,500 / ต่างจังหวัด 4,000 / ต่างประเทศ 500)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-water',
+                desc: 'จัดกิจกรรมส่งเสริมการท่องเที่ยวในช่วงเทศกาลลอยกระทง เพื่อกระตุ้นเศรษฐกิจและการใช้จ่ายในพื้นที่ สร้างรายได้ให้แก่ผู้ประกอบการและชุมชน ส่งเสริมการท่องเที่ยว และเผยแพร่ศิลปวัฒนธรรมและอัตลักษณ์ท้องถิ่น'
+            },
+            {
+                id: 23,
+                monthIndex: 0,
+                dateNum: '09-10',
+                monthTh: 'ม.ค.',
+                yearTh: '2570',
+                fullDate: '9 - 10 มกราคม 2570',
+                gcalStart: '20270109',
+                gcalEnd: '20270111',
+                title: 'โครงการ “จิบกาแฟแลวัง”',
+                organizer: 'องค์การบริหารส่วนจังหวัดพิษณุโลก',
+                agencyType: 'local_gov',
+                location: 'เขตโบราณสถานพระราชวังจันทน์ ตำบลในเมือง อำเภอเมืองพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '10,000 คน (ในจังหวัด 7,000 / ต่างจังหวัด 2,800 / ต่างประเทศ 200)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-cup-hot-fill',
+                desc: 'การออกร้านจำหน่ายผลิตภัณฑ์กาแฟ สินค้าที่เกี่ยวข้องกับกาแฟ เบเกอรี่ อาหาร และสินค้าชุมชน การออกบูธให้ความรู้เกี่ยวกับกาแฟโดยผู้เชี่ยวชาญ และชมการแสดงของศิลปินที่มีชื่อเสียง'
+            },
+            {
+                id: 24,
+                monthIndex: 1,
+                dateNum: '19-21',
+                monthTh: 'ก.พ.',
+                yearTh: '2570',
+                fullDate: '19 - 21 กุมภาพันธ์ 2570',
+                gcalStart: '20270219',
+                gcalEnd: '20270222',
+                title: 'โครงการจัดการแสดง “โขนในวัง”',
+                organizer: 'องค์การบริหารส่วนจังหวัดพิษณุโลก',
+                agencyType: 'local_gov',
+                location: 'เขตโบราณสถานพระราชวังจันทน์ ตำบลในเมือง อำเภอเมืองพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '10,000 คน (ในจังหวัด 6,000 / ต่างจังหวัด 3,500 / ต่างประเทศ 500)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-stars',
+                desc: 'การแสดงโขนประกอบแสง สี เสียง เทคนิคพิเศษ ของสำนักการสังคีต กรมศิลปากร 3 วัน 3 ตอน ในบรรยากาศการจำลองโรงละคร นิทรรศการโขน และการออกร้านจำหน่ายของทานเล่นที่เข้ากับบรรยากาศ'
+            },
+            {
+                id: 25,
+                monthIndex: 6,
+                dateNum: '31-01',
+                monthTh: 'ก.ค.-ส.ค.',
+                yearTh: '2570',
+                fullDate: '31 กรกฎาคม - 1 สิงหาคม 2570',
+                gcalStart: '20270731',
+                gcalEnd: '20270802',
+                title: 'โครงการส่งเสริมการท่องเที่ยวเชิงกีฬาจังหวัดพิษณุโลก Ban Mung Trail : Cave & Cliff Run',
+                organizer: 'องค์การบริหารส่วนจังหวัดพิษณุโลก',
+                agencyType: 'local_gov',
+                location: 'บ้านมุงเหนือ ตำบลบ้านมุง อำเภอเนินมะปราง',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '3,000 คน (ในจังหวัด 2,000 / ต่างจังหวัด 950 / ต่างประเทศ 50)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-signpost-split-fill',
+                desc: 'จัดวิ่งเทรลส่งเสริมการท่องเที่ยว ระยะทาง 10, 25 และ 40 กิโลเมตร พร้อมชมการแสดงของศิลปินที่มีชื่อเสียง เพื่อกระตุ้นเศรษฐกิจและส่งเสริมการท่องเที่ยวเชิงกีฬา'
+            },
+
+            // --- สมาคมเครือข่ายไมซ์ ภาคเหนือตอนล่าง (สมาคม/องค์กร/เครือข่าย) ---
+            {
+                id: 26,
+                monthIndex: 0,
+                dateNum: '30',
+                monthTh: 'ม.ค.',
+                yearTh: '2570',
+                fullDate: '30 มกราคม 2570',
+                gcalStart: '20270130',
+                gcalEnd: '20270131',
+                title: 'คอนเสิร์ตเปิดหัวใจเขา',
+                organizer: 'สมาคมเครือข่ายไมซ์ ภาคเหนือตอนล่าง',
+                agencyType: 'association',
+                location: 'บ้านมุง อำเภอเนินมะปราง จังหวัดพิษณุโลก',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '3,000 คน (ในจังหวัด 2,000 / ต่างจังหวัด 1,000)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-music-note-beamed',
+                desc: 'ส่งเสริมการจัดงาน MICE กระตุ้นเศรษฐกิจและการใช้จ่ายในพื้นที่ และสร้างรายได้ให้แก่ผู้ประกอบการและชุมชน'
+            },
+            {
+                id: 27,
+                monthIndex: 4,
+                dateNum: '15-31',
+                monthTh: 'พ.ค.',
+                yearTh: '2570',
+                fullDate: '15 - 31 พฤษภาคม 2570',
+                gcalStart: '20270515',
+                gcalEnd: '20270601',
+                title: 'วิ่งมู วิ่งมุง 1',
+                organizer: 'สมาคมเครือข่ายไมซ์ ภาคเหนือตอนล่าง',
+                agencyType: 'association',
+                location: 'บ้านมุง อำเภอเนินมะปราง จังหวัดพิษณุโลก',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '2,000 คน (ในจังหวัด 1,000 / ต่างจังหวัด 800 / ต่างประเทศ 200)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-trophy-fill',
+                desc: 'วิ่งเพื่อสุขภาพ การท่องเที่ยวและชุมชน ต่อยอดทุกปี เพื่อกระตุ้นเศรษฐกิจและยกระดับภาพลักษณ์จังหวัดพิษณุโลกสู่การเป็น MICE CITY'
+            },
+            {
+                id: 28,
+                monthIndex: 5,
+                dateNum: '04-17',
+                monthTh: 'มิ.ย.-ก.ค.',
+                yearTh: '2570',
+                fullDate: '4 มิถุนายน - 17 กรกฎาคม 2570',
+                gcalStart: '20270604',
+                gcalEnd: '20270718',
+                title: 'Eco wise by PCOR ปี 6',
+                organizer: 'สมาคมเครือข่ายไมซ์ ภาคเหนือตอนล่าง',
+                agencyType: 'association',
+                location: 'ศูนย์วัฒนธรรมภาคเหนือตอนล่าง 1 มหาวิทยาลัยราชภัฏพิบูลสงคราม ตำบลในเมือง อำเภอเมืองพิษณุโลก',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '300 คน (ในจังหวัด 150 / ต่างจังหวัด 100 / ต่างประเทศ 50)',
+                miceKeys: ['Conventions'],
+                miceLabels: ['Conventions – การประชุมระดับชาติ/นานาชาติ'],
+                icon: 'bi-recycle',
+                desc: 'Conference การจัดการด้านขยะและสิ่งแวดล้อม เพื่อกระตุ้นเศรษฐกิจ สร้างเครือข่ายทางธุรกิจและการลงทุน และยกระดับภาพลักษณ์จังหวัดพิษณุโลกสู่การเป็น MICE CITY'
+            },
+            {
+                id: 29,
+                monthIndex: 6,
+                dateNum: '01-31',
+                monthTh: 'ก.ค.',
+                yearTh: '2570',
+                fullDate: '1 - 31 กรกฎาคม 2570',
+                gcalStart: '20270701',
+                gcalEnd: '20270801',
+                title: 'ชราชาเล้นจ์ ปี 4',
+                organizer: 'สมาคมเครือข่ายไมซ์ ภาคเหนือตอนล่าง',
+                agencyType: 'association',
+                location: 'โรงแรม/ศูนย์ประชุมในตำบลในเมือง อำเภอเมืองพิษณุโลก (ยังไม่ระบุสถานที่)',
+                status: 'ยังไม่กำหนดวันจัดกิจกรรม',
+                participants: '100 คน (ในจังหวัด 70 / ต่างจังหวัด 30)',
+                miceKeys: ['Meetings', 'Exhibitions'],
+                miceLabels: ['Meetings – การประชุม', 'Exhibitions – การจัดแสดงสินค้าและนิทรรศการ'],
+                icon: 'bi-people-fill',
+                desc: 'Conference สัมมนาด้าน Longevity เพื่อส่งเสริมการท่องเที่ยว สร้างเครือข่ายทางธุรกิจและการลงทุน และยกระดับภาพลักษณ์จังหวัดพิษณุโลกสู่การเป็น MICE CITY'
+            },
+            {
+                id: 30,
+                monthIndex: 10,
+                dateNum: '01-30',
+                monthTh: 'พ.ย.',
+                yearTh: '2570',
+                fullDate: '1 - 30 พฤศจิกายน 2570',
+                gcalStart: '20271101',
+                gcalEnd: '20271201',
+                title: 'MICE RISE UP ปี 2',
+                organizer: 'สมาคมเครือข่ายไมซ์ ภาคเหนือตอนล่าง',
+                agencyType: 'association',
+                location: 'โรงแรม/ศูนย์ประชุมในอำเภอเมืองพิษณุโลก (ยังไม่ระบุสถานที่)',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '1,500 คน (ในจังหวัด 1,300 / ต่างจังหวัด 300 / ต่างประเทศ 100)',
+                miceKeys: ['Exhibitions', 'Event'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ', 'งาน Event'],
+                icon: 'bi-shop',
+                desc: 'การออกร้านชุมชน ผลงานชุมชน ปั้น Premium Product เพื่อกระตุ้นเศรษฐกิจ สร้างรายได้ให้แก่ผู้ประกอบการและชุมชน ส่งเสริมการท่องเที่ยว และยกระดับภาพลักษณ์จังหวัดพิษณุโลกสู่การเป็น MICE CITY'
+            },
+
+            // --- มหาวิทยาลัยนเรศวร (สถาบันการศึกษา) ---
+            {
+                id: 31,
+                monthIndex: 1,
+                dateNum: '04',
+                monthTh: 'ก.พ.',
+                yearTh: '2570',
+                fullDate: '4 กุมภาพันธ์ 2570',
+                gcalStart: '20270204',
+                gcalEnd: '20270205',
+                title: 'โครงการประชุมวิชาการระดับนานาชาติ ครั้งที่ 11 ประจำปี พ.ศ. 2570 และโครงการนำเสนอผลงานทางวิชาการระดับชาติ ครั้งที่ 14 ประจำปี พ.ศ. 2570',
+                organizer: 'มหาวิทยาลัยนเรศวร',
+                agencyType: 'education',
+                location: 'โรงแรมท็อปแลนด์ อำเภอเมืองพิษณุโลก จังหวัดพิษณุโลก',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '200 คน (ในจังหวัด 150 / ต่างจังหวัด 30 / ต่างประเทศ 20)',
+                miceKeys: ['Conventions'],
+                miceLabels: ['Conventions – การประชุมระดับชาติ/นานาชาติ'],
+                icon: 'bi-megaphone-fill',
+                desc: 'รับฟังการบรรยายพิเศษจากวิทยากรรับเชิญ (Keynote Speakers) ทั้งชาวไทยและชาวต่างประเทศ ซึ่งเป็นผู้ทรงคุณวุฒิและผู้เชี่ยวชาญชั้นนำในระดับแนวหน้า'
+            },
+            {
+                id: 34,
+                monthIndex: 6,
+                dateNum: '23-24',
+                monthTh: 'ก.ค.',
+                yearTh: '2570',
+                fullDate: '23 - 24 กรกฎาคม 2570',
+                gcalStart: '20270723',
+                gcalEnd: '20270725',
+                title: 'การประชุมวิชาการระดับชาติ “นเรศวรวิจัยและนวัตกรรม” ครั้งที่ 22 “Greennism For Inclusive Innovation”',
+                organizer: 'มหาวิทยาลัยนเรศวร',
+                agencyType: 'education',
+                location: 'ศูนย์แสดงนิทรรศการและการจัดประชุมสมเด็จพระนเรศวรมหาราช มหาวิทยาลัยนเรศวร ตำบลท่าโพธิ์ อำเภอเมืองพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '1,831 คน (ในจังหวัด 1,731 / ต่างจังหวัด 80 / ต่างประเทศ 20)',
+                miceKeys: ['Conventions'],
+                miceLabels: ['Conventions – การประชุมระดับชาติ/นานาชาติ'],
+                icon: 'bi-mortarboard-fill',
+                desc: 'การประชุมวิชาการระดับชาติ “นเรศวรวิจัยและนวัตกรรม” ครั้งที่ 22 ภายใต้แนวคิด “Greennism For Inclusive Innovation” เพื่อเผยแพร่และแลกเปลี่ยนผลงานวิจัยและนวัตกรรมระดับชาติ'
+            },
+
+            // --- ที่ทำการปกครองอำเภอเนินมะปราง (หน่วยงานราชการ) ---
+            {
+                id: 32,
+                monthIndex: 0,
+                dateNum: '01-31',
+                monthTh: 'ม.ค.-ส.ค.',
+                yearTh: '2570',
+                fullDate: '1 มกราคม - 31 สิงหาคม 2570',
+                gcalStart: '20270101',
+                gcalEnd: '20270901',
+                title: 'โครงการ "เทศกาลผลไม้นานาพรรณ มหัศจรรย์ของดีเนินมะปราง" ประจำปี 2570 Amazing fruits and unseen Noenmaprang festival 2027',
+                organizer: 'ที่ทำการปกครองอำเภอเนินมะปราง',
+                agencyType: 'gov',
+                location: 'ศูนย์ราชการอำเภอเนินมะปราง ตำบลเนินมะปราง อำเภอเนินมะปราง',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '5,000 คน (ในจังหวัด 4,500 / ต่างจังหวัด 500)',
+                miceKeys: ['Event'],
+                miceLabels: ['งาน Event'],
+                icon: 'bi-flower2',
+                desc: 'เผยแพร่และประชาสัมพันธ์ผลิตผลทางการเกษตร แหล่งท่องเที่ยว และวัฒนธรรมประเพณีท้องถิ่นของอำเภอเนินมะปราง รวมถึงการจัดกิจกรรมต่อต้านยาเสพติดเพื่อสร้างความปลอดภัยให้กับประชาชนและนักท่องเที่ยว ประกอบด้วยการออกร้านจำหน่ายผลผลิตทางการเกษตรและสินค้าแปรรูป การแสดงศิลปวัฒนธรรม การละเล่นพื้นเมือง และการประกวดผลผลิตทางการเกษตร'
+            },
+
+            // --- ที่ทำการปกครองจังหวัดพิษณุโลก (หน่วยงานราชการ) ---
+            {
+                id: 33,
+                monthIndex: 0,
+                dateNum: '16-30',
+                monthTh: 'ม.ค.',
+                yearTh: '2570',
+                fullDate: '16 - 30 มกราคม 2570',
+                gcalStart: '20270116',
+                gcalEnd: '20270131',
+                title: 'งานแผ่นดินสมเด็จพระนเรศวรมหาราชพิษณุโลก',
+                organizer: 'ที่ทำการปกครองจังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'บริเวณศาลากลางจังหวัดพิษณุโลก และพระราชวังจันทน์ ตำบลในเมือง อำเภอเมืองพิษณุโลก จังหวัดพิษณุโลก',
+                status: 'กำหนดการแน่นอนแล้ว',
+                participants: '22,000 คน (ในจังหวัด 20,000 / ต่างจังหวัด 1,000 / ต่างประเทศ 100)',
+                miceKeys: ['Exhibitions'],
+                miceLabels: ['Exhibitions – การจัดแสดงสินค้าและนิทรรศการ'],
+                icon: 'bi-stars',
+                desc: 'การจัดกิจกรรมเพื่อเทิดพระเกียรติและเผยแพร่พระเกียรติคุณสมเด็จพระนเรศวรมหาราช ส่งเสริมการศึกษาพระราชประวัติและวีรกรรม เผยแพร่ผลงานส่วนราชการ/รัฐวิสาหกิจ จัดหารายได้เพื่อกิจการสาธารณประโยชน์ของเหล่ากาชาดจังหวัดพิษณุโลก ส่งเสริมการค้าขายกระตุ้นเศรษฐกิจ และส่งเสริมผลิตภัณฑ์ชุมชนสินค้าตลาดประชารัฐ'
+            },
+
+            // --- สำนักงานสหกรณ์จังหวัดพิษณุโลก (หน่วยงานราชการ) ---
+            {
+                id: 35,
+                monthIndex: 1,
+                dateNum: '24',
+                monthTh: 'ก.พ.',
+                yearTh: '2570',
+                fullDate: '24 กุมภาพันธ์ 2570 (อยู่ระหว่างกำหนดช่วงวันจัดงานในเดือน ก.พ. 2570)',
+                gcalStart: '20270224',
+                gcalEnd: '20270227',
+                title: 'โครงการประชุมเชิงปฏิบัติการการพัฒนาฐานข้อมูลทางการเงินและการใช้ข้อมูลทางการเงินในการบริหารธุรกิจสหกรณ์การเกษตร',
+                organizer: 'สำนักงานสหกรณ์จังหวัดพิษณุโลก',
+                agencyType: 'gov',
+                location: 'โรงแรมวังจันทร์ ริเวอร์วิว หรือโรงแรมหรรษนันท์ อำเภอเมืองพิษณุโลก',
+                status: 'อยู่ระหว่างการวางแผน',
+                participants: '86 คน (ในจังหวัด 8 / ต่างจังหวัด 78)',
+                miceKeys: ['Meetings'],
+                miceLabels: ['Meetings – การประชุม'],
+                icon: 'bi-people-fill',
+                desc: 'เพื่อเสริมสร้างองค์ความรู้และทักษะการพัฒนาฐานข้อมูลทางการเงินของสหกรณ์ภาคการเกษตรเพื่อใช้ประกอบการดำเนินงานของสหกรณ์ และยกระดับการแนะนำส่งเสริมและการกำกับดูแลการบริหารจัดการด้านการเงินของสหกรณ์ภาคการเกษตรให้มีประสิทธิภาพ'
+            }
+        ];
+
+        // State ปัจจุบัน
+        let selectedMonth = 'all'; // 'all' หรือ 0..11
+        let selectedMiceType = 'all';
+        let selectedAgencyType = 'all';
+        let searchQuery = '';
+        let currentModalEvent = null;
+
+        // หาข้อมูล config ของรูปแบบกิจกรรม MICE
+        function getMiceConfig(key) {
+            return miceTypes.find(t => t.key === key) || miceTypes[0];
+        }
+
+        // หาข้อมูล config ของประเภทหน่วยงาน
+        function getAgencyConfig(key) {
+            return agencyTypes.find(t => t.key === key) || agencyTypes[0];
+        }
+
+        // กรองข้อมูลตามตัวกรองปัจจุบัน (เดือน + รูปแบบกิจกรรม MICE + ประเภทหน่วยงาน + ค้นหา)
+        function getFilteredEvents() {
+            return eventsData2570.filter(ev => {
+                const matchMonth = (selectedMonth === 'all') || (ev.monthIndex === selectedMonth);
+                const matchMice = (selectedMiceType === 'all') || ev.miceKeys.includes(selectedMiceType);
+                const matchAgency = (selectedAgencyType === 'all') || (ev.agencyType === selectedAgencyType);
+                const q = searchQuery.trim().toLowerCase();
+                const agencyCfg = getAgencyConfig(ev.agencyType);
+                const matchSearch = !q ||
+                    ev.title.toLowerCase().includes(q) ||
+                    ev.location.toLowerCase().includes(q) ||
+                    ev.organizer.toLowerCase().includes(q) ||
+                    agencyCfg.label.toLowerCase().includes(q) ||
+                    ev.miceKeys.some(k => k.toLowerCase().includes(q)) ||
+                    ev.miceLabels.some(l => l.toLowerCase().includes(q));
+                return matchMonth && matchMice && matchAgency && matchSearch;
+            });
+        }
+
+        // 1. Render แถบกรอบสี่เหลี่ยมด้านบน (รูปแบบกิจกรรม MICE ทั้งหมด + 6 รูปแบบ กดกรองได้ทันที)
+        function renderMiceSummaryBar() {
+            const container = document.getElementById('mice-summary-bar');
+            container.innerHTML = miceTypes.map(type => {
+                const count = type.key === 'all'
+                    ? eventsData2570.length
+                    : eventsData2570.filter(e => e.miceKeys.includes(type.key)).length;
+                const isActive = selectedMiceType === type.key;
+                return `
+                    <button onclick="selectMiceType('${type.key}')"
+                        class="text-left bg-gradient-to-br ${type.summaryBg} backdrop-blur-md border-2 ${isActive ? 'ring-2 ring-white scale-[1.03]' : 'opacity-90 hover:opacity-100 hover:scale-[1.02]'} rounded-2xl p-3 transition-all duration-200 shadow-lg flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl ${type.summaryIconBg} flex items-center justify-center text-lg shrink-0 shadow">
+                            <i class="bi ${type.icon}"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-prompt font-extrabold text-xl md:text-2xl text-white leading-none">${count} <span class="text-xs font-semibold text-white/80">งาน</span></div>
+                            <div class="font-prompt font-semibold text-[11px] md:text-xs ${type.summaryText} truncate mt-1">${type.shortLabel}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 2. Render ปุ่มตัวกรองประเภทหน่วยงาน (แยกสีชัดเจน)
+        function renderAgencyFilterTabs() {
+            const container = document.getElementById('agency-filter-tabs');
+            container.innerHTML = agencyTypes.map(type => {
+                const count = type.key === 'all'
+                    ? eventsData2570.length
+                    : eventsData2570.filter(e => e.agencyType === type.key).length;
+                const isActive = selectedAgencyType === type.key;
+                const styleClass = isActive ? type.btnActive : type.btnInactive;
+                return `
+                    <button onclick="selectAgencyType('${type.key}')"
+                        class="font-prompt font-bold text-xs md:text-sm px-3 py-1.5 rounded-xl border transition-all duration-200 flex items-center gap-1.5 ${styleClass}">
+                        <i class="bi ${type.icon} text-sm"></i>
+                        <span>${type.label}</span>
+                        <span class="ml-0.5 px-1.5 py-0.5 rounded-full text-[11px] font-extrabold ${isActive ? 'bg-black/20 text-current' : 'bg-white/15 text-white'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 3. Render ปุ่มเลือกเดือน 12 เดือน + ปุ่มดูทั้งหมด
+        function renderMonthTabs() {
+            const container = document.getElementById('month-tabs');
+            const totalCount = eventsData2570.length;
+            const isAllActive = selectedMonth === 'all';
+
+            let html = `
+                <button onclick="selectMonth('all')"
+                    class="font-prompt py-2 px-1.5 rounded-xl border transition-all duration-200 flex flex-col items-center justify-center gap-1 ${
+                        isAllActive
+                            ? 'bg-gradient-to-b from-amber-400 to-orange-500 text-brand-dark border-white shadow-[0_0_15px_rgba(245,158,11,0.6)] scale-[1.03]'
+                            : 'bg-white/15 text-white border-white/25 hover:bg-white/25'
+                    }">
+                    <span class="font-extrabold text-xs md:text-sm leading-none">ทั้งหมด</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        isAllActive ? 'bg-brand-dark text-amber-300' : 'bg-amber-400 text-brand-dark'
+                    }">${totalCount} งาน</span>
+                </button>
+            `;
+
+            monthsList.forEach(m => {
+                const count = eventsData2570.filter(e => e.monthIndex === m.index).length;
+                const isActive = selectedMonth === m.index;
+                const hasEvents = count > 0;
+
+                let btnClass = '';
+                let badgeClass = '';
+
+                if (isActive) {
+                    btnClass = 'bg-gradient-to-b from-amber-400 to-orange-500 text-brand-dark border-white shadow-[0_0_15px_rgba(245,158,11,0.6)] scale-[1.03]';
+                    badgeClass = 'bg-brand-dark text-amber-300';
+                } else if (hasEvents) {
+                    btnClass = 'bg-white/20 text-white border-amber-400/60 hover:bg-white/30';
+                    badgeClass = 'bg-gradient-to-r from-amber-400 to-orange-500 text-brand-dark shadow-sm';
+                } else {
+                    btnClass = 'bg-black/25 text-white/45 border-white/10 hover:bg-white/10 hover:text-white/75';
+                    badgeClass = 'bg-white/10 text-white/50';
+                }
+
+                html += `
+                    <button onclick="selectMonth(${m.index})"
+                        class="font-prompt py-2 px-1.5 rounded-xl border transition-all duration-200 flex flex-col items-center justify-center gap-1 ${btnClass}">
+                        <span class="font-bold text-xs md:text-sm leading-none">${m.short}</span>
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full leading-tight ${badgeClass}">
+                            ${count} งาน
+                        </span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // 4. Render ตารางการ์ดกิจกรรม (พื้นหลังหัวการ์ดแยกสีตามรูปแบบกิจกรรม MICE + แสดงป้ายทั้ง MICE และประเภทหน่วยงานครบถ้วน)
+        function renderEvents() {
+            const grid = document.getElementById('event-grid');
+            const filtered = getFilteredEvents();
+
+            // อัปเดตหัวข้อหน้า
+            const titleEl = document.getElementById('page-indicator-title');
+            const subtitleEl = document.getElementById('page-indicator-subtitle');
+            const captionEl = document.getElementById('bottom-page-caption');
+
+            if (selectedMonth === 'all') {
+                titleEl.innerHTML = `ภาพรวมทั้งหมด 12 เดือน : ปี พ.ศ. 2570 <span class="ml-2 inline-block text-xs md:text-sm px-2.5 py-0.5 rounded-full bg-amber-400 text-brand-dark font-extrabold align-middle">${filtered.length} งาน</span>`;
+                subtitleEl.textContent = 'แสดงรายการกิจกรรม MICE จริงทั้งหมดจากแบบสำรวจประจำปี พ.ศ. 2570 (รวมกิจกรรมที่รอระบุวันจัดงาน)';
+                captionEl.textContent = `กำลังแสดงรายการกิจกรรมทั้งหมด (${filtered.length} งาน) ปี พ.ศ. 2570`;
+            } else {
+                const mObj = monthsList[selectedMonth];
+                titleEl.innerHTML = `หน้า ${selectedMonth + 1} / 12 : เดือน${mObj.full} พ.ศ. 2570 <span class="ml-2 inline-block text-xs md:text-sm px-2.5 py-0.5 rounded-full ${filtered.length > 0 ? 'bg-amber-400 text-brand-dark' : 'bg-white/20 text-white'} font-extrabold align-middle">${filtered.length} งาน</span>`;
+                subtitleEl.textContent = `รายการกิจกรรมในเดือน${mObj.full} พ.ศ. 2570 (คลิกที่การ์ดเพื่อดูรายละเอียดเพิ่มเติม)`;
+                captionEl.textContent = `กำลังแสดงหน้าที่ ${selectedMonth + 1} จาก 12 หน้า (เดือน${mObj.full} พ.ศ. 2570 — พบ ${filtered.length} งาน)`;
+            }
+
+            // อัปเดตปุ่มล้างการค้นหา
+            const clearBtn = document.getElementById('btn-clear-search');
+            if (searchQuery.trim() !== '' || selectedAgencyType !== 'all' || selectedMiceType !== 'all') {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            // กรณีไม่มีกิจกรรมในเงื่อนไขที่เลือก
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-1 sm:col-span-2 lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-10 text-center text-white fade-in-up">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center text-3xl text-brand-gold">
+                            <i class="bi bi-calendar-x"></i>
+                        </div>
+                        <h4 class="font-prompt font-bold text-xl text-brand-gold mb-2">ยังไม่มีรายการกิจกรรมในเงื่อนไขที่เลือก</h4>
+                        <p class="text-sm text-white/75 mb-5">เดือน รูปแบบกิจกรรม หรือประเภทหน่วยงานนี้ยังไม่มีข้อมูลกิจกรรมในแบบสำรวจ หรือลองเปลี่ยนตัวกรอง</p>
+                        <button onclick="resetAllFilters()"
+                            class="font-prompt font-bold text-sm px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-brand-dark shadow hover:scale-105 transition">
+                            <i class="bi bi-grid-fill mr-1"></i> แสดงกิจกรรมทั้งหมดของปี 2570
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // สร้างการ์ดกิจกรรม: หัวการ์ดสีแยกตามรูปแบบกิจกรรม MICE หลัก (หรือตามที่กำลังกรองอยู่)
+            grid.innerHTML = filtered.map((ev, idx) => {
+                const delay = (idx * 0.04).toFixed(2);
+                const primaryMiceKey = (selectedMiceType !== 'all' && ev.miceKeys.includes(selectedMiceType))
+                    ? selectedMiceType
+                    : ev.miceKeys[0];
+                const miceCfg = getMiceConfig(primaryMiceKey);
+                const agencyCfg = getAgencyConfig(ev.agencyType);
+
+                // ป้ายรูปแบบกิจกรรม MICE ทั้งหมดของงานนั้น
+                const miceBadgesHtml = ev.miceKeys.map(k => {
+                    const mCfg = getMiceConfig(k);
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-prompt font-bold bg-black/25 backdrop-blur-sm border border-white/25 text-white shadow-sm">
+                                <i class="bi ${mCfg.icon}"></i> ${mCfg.shortLabel}
+                            </span>`;
+                }).join('');
+
+                return `
+                    <div onclick="openModal(${ev.id})" style="animation-delay: ${delay}s"
+                        class="fade-in-up group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-[0_12px_28px_rgba(0,0,0,0.45)] border-2 ${miceCfg.cardBorder} hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                        
+                        <!-- ส่วนหัวการ์ด: แยกสีพื้นหลังตามรูปแบบกิจกรรม MICE + วันที่ขนาดใหญ่ชัดเจน -->
+                        <div class="bg-gradient-to-br ${miceCfg.cardHeader} px-4 pt-3.5 pb-4 text-white relative overflow-hidden">
+                            <!-- ลายน้ำไอคอนพื้นหลัง -->
+                            <div class="absolute -right-3 -bottom-4 text-7xl text-white/10 group-hover:scale-110 transition-transform duration-300 pointer-events-none">
+                                <i class="bi ${ev.icon}"></i>
+                            </div>
+
+                            <!-- แถวบนสุด: ป้ายรูปแบบกิจกรรม MICE + ไอคอน -->
+                            <div class="flex items-start justify-between gap-1.5 relative z-10 mb-2.5">
+                                <div class="flex flex-wrap gap-1">
+                                    ${miceBadgesHtml}
+                                </div>
+                                <div class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white text-sm shrink-0">
+                                    <i class="bi ${ev.icon}"></i>
+                                </div>
+                            </div>
+
+                            <!-- ส่วนแสดงวันที่ขนาดใหญ่ ชัดเจน -->
+                            <div class="relative z-10 flex items-baseline justify-between bg-white/15 backdrop-blur-sm rounded-xl px-3 py-2 border border-white/25">
+                                <div>
+                                    <div class="text-[10px] font-prompt uppercase tracking-wider text-white/80 leading-none mb-1">วันที่จัดกิจกรรม</div>
+                                    <div class="font-prompt font-black text-2xl md:text-3xl leading-none tracking-tight drop-shadow-sm">
+                                        ${ev.dateNum}
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-prompt font-bold text-sm md:text-base leading-tight text-amber-200">${ev.monthTh}</div>
+                                    <div class="font-prompt font-semibold text-xs text-white/90">พ.ศ. ${ev.yearTh}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- เนื้อหาการ์ด (ข้อมูลครบเหมือนเดิมทุกอย่าง + ป้ายประเภทหน่วยงาน) -->
+                        <div class="p-4 flex-1 flex flex-col justify-between bg-white">
+                            <div>
+                                <!-- ป้ายประเภทหน่วยงานแยกสีชัดเจน -->
+                                <div class="mb-2">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-bold shadow-sm ${agencyCfg.badgeClass}">
+                                        <i class="bi ${agencyCfg.icon}"></i> ${agencyCfg.label}
+                                    </span>
+                                </div>
+                                <h4 class="font-prompt font-bold text-sm md:text-base text-gray-900 leading-snug line-clamp-3 group-hover:${miceCfg.cardAccentText} transition">
+                                    ${ev.title}
+                                </h4>
+                            </div>
+
+                            <div class="mt-3.5 pt-3 border-t border-gray-100 space-y-2 text-xs text-gray-600">
+                                <div class="flex items-start gap-1.5">
+                                    <i class="bi bi-geo-alt-fill text-red-500 mt-0.5 shrink-0"></i>
+                                    <span class="line-clamp-2 leading-tight">${ev.location}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 font-semibold ${miceCfg.cardAccentText}">
+                                    <i class="bi bi-building shrink-0"></i>
+                                    <span class="truncate">${ev.organizer}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 5. Render แถบเลขหน้า Pagination ด้านล่าง (1 - 12)
+        function renderPagination() {
+            const container = document.getElementById('page-numbers');
+            container.innerHTML = monthsList.map(m => {
+                const count = eventsData2570.filter(e => e.monthIndex === m.index).length;
+                const isActive = selectedMonth === m.index;
+                return `
+                    <button onclick="selectMonth(${m.index}, true)" title="เดือน${m.full} (${count} งาน)"
+                        class="w-9 h-9 rounded-lg font-prompt font-bold text-xs md:text-sm transition flex items-center justify-center relative ${
+                            isActive
+                                ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-brand-dark shadow-md scale-105'
+                                : count > 0
+                                    ? 'bg-white/20 text-white hover:bg-white/30 border border-amber-400/50'
+                                    : 'bg-white/5 text-white/45 hover:bg-white/15'
+                        }">
+                        ${m.index + 1}
+                    </button>
+                `;
+            }).join('');
+
+            const isFirst = selectedMonth === 0;
+            const isLast = selectedMonth === 11;
+            document.getElementById('btn-prev-top').disabled = isFirst;
+            document.getElementById('btn-prev-bottom').disabled = isFirst;
+            document.getElementById('btn-next-top').disabled = isLast;
+            document.getElementById('btn-next-bottom').disabled = isLast;
+        }
+
+        // Actions
+        function selectMonth(monthVal, shouldScroll = false) {
+            selectedMonth = monthVal;
+            renderAll();
+            if (shouldScroll) {
+                document.getElementById('calendar-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function prevMonth(shouldScroll = false) {
+            if (selectedMonth === 'all') {
+                selectMonth(0, shouldScroll);
+            } else if (selectedMonth > 0) {
+                selectMonth(selectedMonth - 1, shouldScroll);
+            }
+        }
+
+        function nextMonth(shouldScroll = false) {
+            if (selectedMonth === 'all') {
+                selectMonth(0, shouldScroll);
+            } else if (selectedMonth < 11) {
+                selectMonth(selectedMonth + 1, shouldScroll);
+            }
+        }
+
+        function selectMiceType(typeKey) {
+            selectedMiceType = typeKey;
+            renderAll();
+        }
+
+        function selectAgencyType(typeKey) {
+            selectedAgencyType = typeKey;
+            renderAll();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            renderEvents();
+        }
+
+        function clearFilters() {
+            searchQuery = '';
+            selectedMiceType = 'all';
+            selectedAgencyType = 'all';
+            document.getElementById('search-input').value = '';
+            renderAll();
+        }
+
+        function resetAllFilters() {
+            selectedMonth = 'all';
+            clearFilters();
+        }
+
+        // Modal Logic
+        function openModal(eventId) {
+            const ev = eventsData2570.find(e => e.id === eventId);
+            if (!ev) return;
+            currentModalEvent = ev;
+            const primaryMiceKey = (selectedMiceType !== 'all' && ev.miceKeys.includes(selectedMiceType))
+                ? selectedMiceType
+                : ev.miceKeys[0];
+            const miceCfg = getMiceConfig(primaryMiceKey);
+            const agencyCfg = getAgencyConfig(ev.agencyType);
+
+            // เปลี่ยนสีหัว Modal ให้ตรงกับสีการ์ดรูปแบบกิจกรรม MICE
+            const headerBg = document.getElementById('m-header-bg');
+            headerBg.className = `bg-gradient-to-r ${miceCfg.cardHeader} p-5 flex justify-between items-start text-white border-b-4 border-brand-gold shrink-0`;
+
+            document.getElementById('m-status-badge').textContent = `สถานะ: ${ev.status}`;
+            document.getElementById('m-title').textContent = ev.title;
+            document.getElementById('m-date').textContent = ev.fullDate;
+            document.getElementById('m-participants').textContent = ev.participants;
+            document.getElementById('m-location').textContent = ev.location;
+            document.getElementById('m-organizer').textContent = ev.organizer;
+            document.getElementById('m-desc').textContent = ev.desc;
+
+            // แสดงป้ายรูปแบบกิจกรรม MICE + ประเภทหน่วยงาน ใน Modal
+            const miceBadges = ev.miceKeys.map((k, idx) => {
+                const mCfg = getMiceConfig(k);
+                return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-prompt font-bold ${mCfg.badgeClass}">
+                            <i class="bi ${mCfg.icon}"></i> ${ev.miceLabels[idx] || mCfg.label}
+                        </span>`;
+            }).join('');
+            const agencyBadge = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-prompt font-bold ${agencyCfg.badgeClass}">
+                                    <i class="bi ${agencyCfg.icon}"></i> ${agencyCfg.label}
+                                </span>`;
+            document.getElementById('m-department').innerHTML = miceBadges + agencyBadge;
+
+            // ลิงก์ Google Calendar (รองรับทั้งงานที่ระบุวันที่แล้วและงานที่รอระบุวัน)
+            const dateParam = (ev.gcalStart && ev.gcalEnd) ? `&dates=${ev.gcalStart}/${ev.gcalEnd}` : '';
+            const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}${dateParam}&details=${encodeURIComponent(ev.desc + '\nหน่วยงาน: ' + ev.organizer)}&location=${encodeURIComponent(ev.location)}`;
+            document.getElementById('m-gcal-link').href = gcalUrl;
+
+            const modal = document.getElementById('eventModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('eventModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 250);
+        }
+
+        function copyEventDetails() {
+            if (!currentModalEvent) return;
+            const agencyCfg = getAgencyConfig(currentModalEvent.agencyType);
+            const text = `กิจกรรม: ${currentModalEvent.title}\nวันที่: ${currentModalEvent.fullDate}\nสถานที่: ${currentModalEvent.location}\nหน่วยงาน: ${currentModalEvent.organizer} (${agencyCfg.label})\nรูปแบบกิจกรรม MICE: ${currentModalEvent.miceLabels.join(', ')}`;
+            navigator.clipboard.writeText(text).then(() => {
+                const btnText = document.getElementById('m-copy-text');
+                btnText.textContent = 'คัดลอกแล้ว!';
+                setTimeout(() => { btnText.textContent = 'คัดลอกข้อมูล'; }, 2000);
+            });
+        }
+
+        // Back to Top
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('btn-back-to-top');
+            if (window.scrollY > 300) {
+                btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            } else {
+                btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }
+        });
+
+        function scrollToTopPage() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render ทั้งหมด
+        function renderAll() {
+            renderMiceSummaryBar();
+            renderAgencyFilterTabs();
+            renderMonthTabs();
+            renderEvents();
+            renderPagination();
+        }
+
+        // เริ่มต้นทำงาน
+        document.addEventListener('DOMContentLoaded', renderAll);
+    </script>
+</body>
+</html>
